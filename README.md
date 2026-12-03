@@ -5,6 +5,7 @@ You may find the 2024 version [here](https://github.com/cvpr-org/author-kit/rele
 
 ### History (in reverse chronological order)
 
+- fixed short titles (optional argument) of `\section`, `\subsection` and `\subsubsection` by [Stefan Roth](https://www.visinf.tu-darmstadt.de/)
 - suppressed included figures' PDF metadata for anonymity by [Kevin Sheridan](https://github.com/k-sheridan) and [Christian Richardt](https://richardt.name/)
 - fixed misplaced line numbers with lineno v5.7/v5.8 (early TeX Live 2026) by [Yeshwanth Kumar](https://yeshwanth95.github.io/)
 - updated for CVPR 2027 [Vicky Kalogeiton](mailto:vicky.kalogeiton@polytechnique.edu)
