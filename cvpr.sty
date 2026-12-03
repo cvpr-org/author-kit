@@ -76,144 +76,11 @@
 \ifdefined\pdfvariable\pdfvariable suppressoptionalinfo=15\relax\fi % LuaLaTeX
 
 
-% ---------------------------------------------------------------
-% Inlined version of the obsolete "everyshi-2001-05-15" package.
-\newcommand{\@EveryShipout@Hook}{}
-\newcommand{\@EveryShipout@AtNextHook}{}
-\newcommand*{\EveryShipout}[1]
-   {\g@addto@macro\@EveryShipout@Hook{#1}}
-\newcommand*{\AtNextShipout}[1]
-   {\g@addto@macro\@EveryShipout@AtNextHook{#1}}
-\newcommand{\@EveryShipout@Shipout}{%
-   \afterassignment\@EveryShipout@Test
-   \global\setbox\@cclv= %
-   }
-\newcommand{\@EveryShipout@Test}{%
-   \ifvoid\@cclv\relax
-      \aftergroup\@EveryShipout@Output
-   \else
-      \@EveryShipout@Output
-   \fi%
-   }
-\newcommand{\@EveryShipout@Output}{%
-   \@EveryShipout@Hook%
-   \@EveryShipout@AtNextHook%
-      \gdef\@EveryShipout@AtNextHook{}%
-   \@EveryShipout@Org@Shipout\box\@cclv%
-   }
-\newcommand{\@EveryShipout@Org@Shipout}{}
-\newcommand*{\@EveryShipout@Init}{%
-   \message{ABD: EveryShipout initializing macros}%
-   \let\@EveryShipout@Org@Shipout\shipout
-   \let\shipout\@EveryShipout@Shipout
-   }
-\AtBeginDocument{\@EveryShipout@Init}
-% ---------------------------------------------------------------
-
-
-% ---------------------------------------------------------------
-% Inlined simplified version of the "eso-pic" package.
-\newcommand\LenToUnit[1]{#1\@gobble}
-\newcommand\AtPageUpperLeft[1]{%
-  \begingroup
-    \@tempdima=0pt\relax\@tempdimb=\ESO@yoffsetI\relax
-    \put(\LenToUnit{\@tempdima},\LenToUnit{\@tempdimb}){#1}%
-  \endgroup
-}
-\newcommand\AtPageLowerLeft[1]{\AtPageUpperLeft{%
-  \put(0,\LenToUnit{-\paperheight}){#1}}}
-\newcommand\AtPageCenter[1]{\AtPageUpperLeft{%
-  \put(\LenToUnit{.5\paperwidth},\LenToUnit{-.5\paperheight}){#1}}%
-}
-\newcommand\AtTextUpperLeft[1]{%
-  \begingroup
-    \setlength\@tempdima{1in}%
-    \ifodd\c@page%
-      \advance\@tempdima\oddsidemargin%
-    \else%
-      \advance\@tempdima\evensidemargin%
-    \fi%
-    \@tempdimb=\ESO@yoffsetI\relax\advance\@tempdimb-1in\relax%
-    \advance\@tempdimb-\topmargin%
-    \advance\@tempdimb-\headheight\advance\@tempdimb-\headsep%
-    \put(\LenToUnit{\@tempdima},\LenToUnit{\@tempdimb}){#1}%
-  \endgroup
-}
-\newcommand\AtTextLowerLeft[1]{\AtTextUpperLeft{%
-  \put(0,\LenToUnit{-\textheight}){#1}}}
-\newcommand\AtTextCenter[1]{\AtTextUpperLeft{%
-  \put(\LenToUnit{.5\textwidth},\LenToUnit{-.5\textheight}){#1}}}
-\newcommand{\ESO@HookI}{} \newcommand{\ESO@HookII}{}
-\newcommand{\ESO@HookIII}{}
-\newcommand{\AddToShipoutPicture}{%
-  \@ifstar{\g@addto@macro\ESO@HookII}{\g@addto@macro\ESO@HookI}}
-\newcommand{\ClearShipoutPicture}{\global\let\ESO@HookI\@empty}
-\newcommand\ESO@isMEMOIR[1]{}
-\@ifclassloaded{memoir}{\renewcommand\ESO@isMEMOIR[1]{#1}}{}
-\newcommand{\@ShipoutPicture}{%
-  \bgroup
-    \@tempswafalse%
-    \ifx\ESO@HookI\@empty\else\@tempswatrue\fi%
-    \ifx\ESO@HookII\@empty\else\@tempswatrue\fi%
-    \ifx\ESO@HookIII\@empty\else\@tempswatrue\fi%
-    \if@tempswa%
-      \@tempdima=1in\@tempdimb=-\@tempdima%
-      \advance\@tempdimb\ESO@yoffsetI%
-      \ESO@isMEMOIR{%
-        \advance\@tempdima\trimedge%
-        \advance\@tempdima\paperwidth%
-        \advance\@tempdima-\stockwidth%
-        \if@twoside\ifodd\c@page\else%
-          \advance\@tempdima-2\trimedge%
-          \advance\@tempdima-\paperwidth%
-          \advance\@tempdima\stockwidth%
-        \fi\fi%
-        \advance\@tempdimb\trimtop}%
-      \unitlength=1pt%
-      \global\setbox\@cclv\vbox{%
-        \vbox{\let\protect\relax
-          \pictur@(0,0)(\strip@pt\@tempdima,\strip@pt\@tempdimb)%
-            \ESO@HookIII\ESO@HookI\ESO@HookII%
-            \global\let\ESO@HookII\@empty%
-          \endpicture}%
-          \nointerlineskip%
-        \box\@cclv}%
-    \fi
-  \egroup
-}
-\EveryShipout{\@ShipoutPicture}
-\RequirePackage{keyval}
-\newif\ifESO@dvips\ESO@dvipsfalse
-\newif\ifESO@texcoord\ESO@texcoordfalse
-
-\AtBeginDocument{%
-  \IfFileExists{color.sty}
-  {%
-    \RequirePackage{color}
-    \let\ESO@color=\color\let\ESO@colorbox=\colorbox
-    \let\ESO@fcolorbox=\fcolorbox
-  }{}
-  \@ifundefined{Gin@driver}{}%
-  {%
-    \ifx\Gin@driver\@empty\else%
-      \filename@parse{\Gin@driver}\def\reserved@a{dvips}%
-      \ifx\filename@base\reserved@a\ESO@dvipstrue\fi%
-    \fi
-  }%
-  \ifx\pdfoutput\undefined\else
-    \ifx\pdfoutput\relax\else
-      \ifcase\pdfoutput\else
-        \ESO@dvipsfalse%
-      \fi
-    \fi
-  \fi
-}
-\ifESO@texcoord
-  \def\ESO@yoffsetI{0pt}\def\ESO@yoffsetII{-\paperheight}
-\else
-  \def\ESO@yoffsetI{\paperheight}\def\ESO@yoffsetII{0pt}
-\fi
-% ---------------------------------------------------------------
+% Page background in review and rebuttal mode: the conference name in the top
+% corners and the "CONFIDENTIAL REVIEW COPY" line (the line numbers come from
+% lineno). Loading the real package, rather than a copy of it, lets papers load
+% eso-pic or other packages that use it.
+\RequirePackage{eso-pic}
 
 
 \typeout{CVPR 8.5 x 11-Inch Proceedings Style `cvpr.sty'.}
@@ -430,6 +297,7 @@
   % \makevruler[<SCALE>][<INITIAL_COUNT>][<STEP>][<DIGITS>][<HEIGHT>]
   \def\cvprruler#1{\makevruler[12pt][#1][1][3][0.993\textheight]\usebox{\cvprrulerbox}}
   \AddToShipoutPicture{%
+    \begingroup % keep the color local to these marks
     \color[rgb]{.5,.5,1}
 
     \def\pid{\parbox{1in}{\begin{center}\bf\sf{\small \confName}\end{center}}}
@@ -441,6 +309,7 @@
       \put(0,\LenToUnit{1cm}){\parbox{\textwidth}{\centering\cvprtenhv
       \confName~\confYear~Submission. CONFIDENTIAL REVIEW COPY.  DO NOT DISTRIBUTE.}}
     }
+    \endgroup
   }
 } % end of not cvprfinal
 
