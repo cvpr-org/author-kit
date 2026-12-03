@@ -218,19 +218,18 @@
 
 \typeout{CVPR 8.5 x 11-Inch Proceedings Style `cvpr.sty'.}
 
-% ten point helvetica bold required for captions
-% eleven point times bold required for second-order headings
-% in some sites the name of the fonts may differ,
-% change the name here:
-\font\cvprtenhv  = phvb at 8pt % *** IF THIS FAILS, SEE cvpr.sty ***
-\font\elvbf  = ptmb scaled 1100
-\font\tenbf  = ptmb scaled 1000
+% Eight point Helvetica bold for line numbers and the review header
+\font\cvprtenhv  = phvb at 8pt
 
-% If the above lines give an error message, try to comment them and
-% uncomment these:
-%\font\cvprtenhv  = phvb7t at 8pt
-%\font\elvbf  = ptmb7t scaled 1100
-%\font\tenbf  = ptmb7t scaled 1000
+% Subsection (11 pt Times bold) and subsubsection (10 pt Times bold) titles.
+% LaTeX's font selection is set to the title's font first, so \emph, \eg, \etal,
+% \textbf and math in these titles keep its size and weight. The plain text then
+% stays in the raw TeX font used so far, whose metrics differ slightly from
+% LaTeX's Times, so that existing papers keep their exact layout.
+\font\cvpr@elvbf = ptmb scaled 1100
+\font\cvpr@tenbf = ptmb scaled 1000
+\DeclareRobustCommand*{\elvbf}{\fontfamily{ptm}\fontseries{b}\fontshape{n}\fontsize{11}{12}\selectfont\cvpr@elvbf}
+\DeclareRobustCommand*{\tenbf}{\fontfamily{ptm}\fontseries{b}\fontshape{n}\fontsize{10}{12}\selectfont\cvpr@tenbf}
 
 % set dimensions of columns, gap between columns, and paragraph indent
 \setlength{\textheight}{8.875in}
@@ -472,6 +471,18 @@
 \def\iid{i.i.d\onedot} \def\wolog{w.l.o.g\onedot}
 \def\etal{\emph{et al}\onedot}
 \makeatother
+
+% Plain-text versions for PDF bookmarks, where \onedot doesn't work
+\AtBeginDocument{%
+  \ifdefined\pdfstringdefDisableCommands
+    \pdfstringdefDisableCommands{%
+      \def\eg{e.g.\ }\def\Eg{E.g.\ }\def\ie{i.e.\ }\def\Ie{I.e.\ }%
+      \def\cf{cf.\ }\def\Cf{Cf.\ }\def\etc{etc.\ }\def\vs{vs.\ }%
+      \def\wrt{w.r.t.\ }\def\dof{d.o.f.\ }\def\iid{i.i.d.\ }%
+      \def\wolog{w.l.o.g.\ }\def\etal{et al.\ }\def\onedot{.\ }%
+    }%
+  \fi
+}
 
 % ---------------------------------------------------------------
 
