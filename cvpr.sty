@@ -327,22 +327,28 @@
 \def\affiliation#1{\gdef\@affiliation{#1}} \gdef\@affiliation{}
 
 % correct heading spacing and type
+% The optional argument (short title for bookmarks and the table of contents)
+% is passed on; the \hskip -1em.~ trick, which turns the number into "1.",
+% only goes into the printed title.
 \def\cvprsection{\@startsection {section}{1}{\z@}
    {-10pt plus -2pt minus -2pt}{7pt} {\large\bf}}
 \def\cvprssect#1{\cvprsection*{#1}}
-\def\cvprsect#1{\cvprsection{\texorpdfstring{\hskip -1em.~}{}#1}}
+\def\cvprsect{\@dblarg\cvpr@sect}
+\def\cvpr@sect[#1]#2{\cvprsection[#1]{\texorpdfstring{\hskip -1em.~}{}#2}}
 \def\section{\@ifstar\cvprssect\cvprsect}
 
 \def\cvprsubsection{\@startsection {subsection}{2}{\z@}
    {-8pt plus -2pt minus -2pt}{5pt} {\elvbf}}
 \def\cvprssubsect#1{\cvprsubsection*{#1}}
-\def\cvprsubsect#1{\cvprsubsection{\texorpdfstring{\hskip -1em.~}{}#1}}
+\def\cvprsubsect{\@dblarg\cvpr@subsect}
+\def\cvpr@subsect[#1]#2{\cvprsubsection[#1]{\texorpdfstring{\hskip -1em.~}{}#2}}
 \def\subsection{\@ifstar\cvprssubsect\cvprsubsect}
 
 \def\cvprsubsubsection{\@startsection {subsubsection}{3}{\z@}
    {-6pt plus -2pt minus -2pt}{3pt} {\tenbf}}
 \def\cvprssubsubsect#1{\cvprsubsubsection*{#1}}
-\def\cvprsubsubsect#1{\cvprsubsubsection{\texorpdfstring{\hskip -1em.~}{}#1}}
+\def\cvprsubsubsect{\@dblarg\cvpr@subsubsect}
+\def\cvpr@subsubsect[#1]#2{\cvprsubsubsection[#1]{\texorpdfstring{\hskip -1em.~}{}#2}}
 \def\subsubsection{\@ifstar\cvprssubsubsect\cvprsubsubsect}
 
 %% --------- Page background marks: Ruler and confidentiality (only for review and rebuttal)
